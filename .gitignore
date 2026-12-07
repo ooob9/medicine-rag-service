@@ -1,0 +1,26 @@
+# 비밀 정보
+.env
+.env.*
+!.env.example
+
+# 파이썬
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# 데이터와 벡터 DB (용량이 크고 스크립트로 재생성 가능)
+data/
+chroma_db/
+logs/
+
+# 주피터
+.ipynb_checkpoints/
+
+# 과정 제출용 자료 (공개 레포에 올리지 않음)
+evidence/
+*체크리스트*
+
+# OS / 에디터
+.DS_Store
+.vscode/

@@ -1,0 +1,48 @@
+# ─────────────────────────────────────────────
+# 실행 설정 (설계: docs/05_검색설정.md)
+# API 키는 여기 넣지 않는다 → .env
+# ─────────────────────────────────────────────
+
+paths:
+  chroma_dir: chroma_db        # 벡터 DB (git 제외)
+  data_dir: data               # 원본·가공 데이터 (git 제외)
+  cache_dir: data/cache        # 수집 기록
+
+models:
+  embedding: text-embedding-3-small   # 바꾸면 두 컬렉션 모두 다시 색인
+  chat: gpt-4o-mini                   # GMS에서 제공하는 모델 이름으로 맞출 것
+  temperature:
+    query: 0      # 프롬프트 1. 같은 질문 → 같은 검색어 (캐시가 동작하려면)
+    select: 0     # 프롬프트 2. 선별 결과 재현성
+    answer: 0.2   # 프롬프트 3
+
+items:                         # 항목 선정 (docs/02_항목텍스트.md)
+  target_count: 180
+  max_ingredients: 5           # 생약 복합제 제외
+  per_category_limit: 40
+  must_include:                # 대표 질문(docs/01_도메인.md)에 쓰는 제품은 분류 상한과 관계없이 포함
+    - 타이레놀
+    - 게보린
+    - 겔포스
+
+collect:                       # 외부 문서 수집
+  max_topics: 2                # 프롬프트 1의 개념어 수
+  candidates_per_query: 5      # 검색어마다 가져올 위키 후보 수
+  max_select: 5                # 프롬프트 2가 고를 최대 문서 수
+  min_doc_chars: 300           # 이보다 짧은 문서는 제외 (단, 주성분 문서는 길이와 관계없이 항상 포함)
+  request_interval_sec: 0.5    # 위키 API 호출 간격
+  max_retries: 3
+
+chunking:                      # 외부 문서 청킹
+  chunk_size: 1000             # 글자 수
+  chunk_overlap: 200
+
+retrieval:                     # 근거 검색
+  search_type: similarity      # similarity | mmr
+  top_k: 5                     # 외부 문서 청크 수 (선택한 약의 메타데이터 1건은 별도로 항상 포함)
+  mmr_fetch_k: 20              # MMR: 먼저 넉넉히 가져올 후보 수
+  mmr_lambda: 0.5              # MMR: 1에 가까울수록 유사도, 0에 가까울수록 다양성
+
+explore:                       # 조건 기반 탐색
+  candidate_k: 20              # drug_meta에서 가져올 후보 수
+  max_results: 5               # LLM 선별 후 보여줄 최대 수
