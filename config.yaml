@@ -10,7 +10,7 @@ paths:
 
 models:
   embedding: text-embedding-3-small   # 바꾸면 두 컬렉션 모두 다시 색인
-  chat: gpt-4o-mini                   # GMS에서 제공하는 모델 이름으로 맞출 것
+  chat: gpt-4o-mini                   # 사용하는 API에서 제공하는 모델 이름으로 맞출 것
   temperature:
     query: 0      # 프롬프트 1. 같은 질문 → 같은 검색어 (캐시가 동작하려면)
     select: 0     # 프롬프트 2. 선별 결과 재현성

@@ -1,5 +1,5 @@
 """
-채팅 모델 연결 (SSAFY GMS, OpenAI 호환)
+채팅 모델 연결 (OpenAI 호환 API)
 용도별 temperature는 config.yaml의 models.temperature
 """
 from langchain_openai import ChatOpenAI

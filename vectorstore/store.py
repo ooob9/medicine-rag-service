@@ -1,7 +1,7 @@
 """
 Vector DB 연결 (Chroma + OpenAI 호환 임베딩)
 - 임베딩 모델, 저장 위치는 config.yaml
-- API 키와 GMS 주소는 .env
+- API 키와 API 주소는 .env
 """
 import chromadb
 from langchain_chroma import Chroma

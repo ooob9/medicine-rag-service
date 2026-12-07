@@ -1,7 +1,6 @@
 # 비밀 정보
 .env
 .env.*
-!.env.example
 
 # 파이썬
 __pycache__/
@@ -17,7 +16,7 @@ logs/
 # 주피터
 .ipynb_checkpoints/
 
-# 과정 제출용 자료 (공개 레포에 올리지 않음)
+# 제출용 자료 (공개 레포에 올리지 않음)
 evidence/
 *체크리스트*
 
